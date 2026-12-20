@@ -31,7 +31,7 @@ export default function Setlist() {
   return (
     <section id="setlist" className="mx-auto max-w-6xl px-4 sm:px-6 py-16 text-center">
       <header className="mb-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Our Usual Setlist</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Our Britpop &amp; 90s Setlist</h2>
       </header>
       <div className="mx-auto max-w-4xl">
         {/* Mobile: stacked, centered */}

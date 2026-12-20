@@ -1,35 +1,73 @@
-type Video = { id: string; title: string };
+"use client";
 
-const videos: Video[] = [
-  { id: "psiAggQO-eM", title: "Performance 1" },
-  { id: "Dd74Rg1DaII", title: "Performance 2" },
-  { id: "bszMRU2oIEY", title: "Performance 3" },
-  { id: "aS_ksxISrN0", title: "Performance 4" },
-  { id: "i138SuKzsEg", title: "Performance 5" },
-  { id: "X93vOd2jSjA", title: "Performance 6" },
-];
+import { useState } from "react";
+
+import { videos, type Video } from "@/constants/videos";
+
+/**
+ * Lightweight YouTube embed: shows the thumbnail and only loads the (heavy)
+ * YouTube player when the visitor clicks play. Six eager iframes would pull in
+ * several megabytes of third-party JavaScript on page load.
+ */
+function LiteYouTube({ id, title }: Video) {
+  const [playing, setPlaying] = useState(false);
+  const label = `The Mersey Flows – ${title}`;
+
+  if (playing) {
+    return (
+      <iframe
+        className="h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+        title={label}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      className="group relative h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+      aria-label={`Play video: ${label}`}
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        alt=""
+        width={480}
+        height={360}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+      />
+      <span
+        aria-hidden
+        className="absolute left-1/2 top-1/2 flex h-14 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-[#cf142b]/90 shadow-lg transition-transform group-hover:scale-110"
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </button>
+  );
+}
 
 export default function VideoGrid() {
   return (
     <section id="videos" className="mx-auto max-w-6xl px-4 sm:px-6 py-16 text-center">
       <div className="mb-6">
-        <h2 className="text-2xl font-semibold tracking-tight font-[var(--font-bebas)]">Performance Videos</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Live Performance Videos</h2>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {videos.map((v) => (
-          <div key={v.id} className="space-y-2">
-            <div className="aspect-video overflow-hidden rounded-lg border border-zinc-200/60 dark:border-zinc-800 bg-black">
-              <iframe
-                className="h-full w-full"
-                src={`https://www.youtube.com/embed/${v.id}`}
-                title="The Mersey Flows Performance"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
+          <figure key={v.id} className="space-y-2">
+            <div className="aspect-video overflow-hidden rounded-lg border border-zinc-800 bg-black">
+              <LiteYouTube {...v} />
             </div>
-          </div>
+            <figcaption className="text-sm text-zinc-400">{v.title}</figcaption>
+          </figure>
         ))}
       </div>
       <div className="mt-8">

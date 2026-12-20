@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Montserrat } from "next/font/google";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
+import { SITE_URL, structuredData } from "@/lib/structured-data";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 const bebas = Bebas_Neue({
@@ -15,31 +15,23 @@ const bebas = Bebas_Neue({
   subsets: ["latin"],
 });
 
+const TITLE = "The Mersey Flows | Britpop & 90s Band for Hire, Liverpool & Cheshire";
+const DESCRIPTION =
+  "Book The Mersey Flows, a live Britpop & 90s covers band from Runcorn for weddings, parties & corporate events across Liverpool, Cheshire & the North West.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   applicationName: "The Mersey Flows",
   title: {
-    default: "The Mersey Flows | Britpop 90s Band for Hire in Runcorn, Cheshire",
+    default: TITLE,
     template: "%s | The Mersey Flows",
   },
-  description:
-    "Book The Mersey Flows — a Britpop 90s live band from Runcorn, Cheshire. Available for weddings, corporate events, and parties. Playing Oasis, Blur, Pulp, Ocean Colour Scene and more.",
-  keywords: [
-    "britpop band", "90s band", "cover band", "live band", "band for hire",
-    "Runcorn", "Cheshire", "Merseyside", "Liverpool", "North West England",
-    "wedding band", "corporate event band", "party band", "function band",
-    "britpop", "90s music", "Oasis tribute", "Blur tribute", "Pulp tribute",
-    "live music", "entertainment", "book band", "hire band", "event music"
-  ],
-  authors: [{ name: "The Mersey Flows" }],
+  description: DESCRIPTION,
+  authors: [{ name: "The Mersey Flows", url: SITE_URL }],
   creator: "The Mersey Flows",
   publisher: "The Mersey Flows",
-  metadataBase: new URL("https://merseyflowsband.com"),
-  alternates: { 
-    canonical: "/",
-    languages: {
-      'en-GB': '/en-GB',
-    },
-  },
+  category: "music",
+  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/icon-16.png?v=1", sizes: "16x16", type: "image/png" },
@@ -48,7 +40,6 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png?v=1", sizes: "180x180" }],
     other: [{ rel: "mask-icon", url: "/favicon.svg?v=3", color: "#00247d" }],
-    shortcut: "/icon-32.png?v=1",
   },
   robots: {
     index: true,
@@ -56,23 +47,23 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-snippet': -1,
-      'max-image-preview': 'large',
-      'max-video-preview': -1,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
     },
   },
   openGraph: {
-    title: "The Mersey Flows | Britpop 90s Band for Hire in Runcorn, Cheshire",
-    description:
-      "A Britpop 90s live band from Runcorn, Cheshire. Available for weddings, corporate events, and parties.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "/",
     siteName: "The Mersey Flows",
     images: [
       {
-        url: "/logo.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "The Mersey Flows - Britpop 90s Band",
+        alt: "The Mersey Flows – Britpop, Indie & Classic Anthems",
+        type: "image/jpeg",
       },
     ],
     type: "website",
@@ -80,23 +71,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Mersey Flows | Britpop 90s Band for Hire",
-    description:
-      "Britpop 90s live band from Runcorn, Cheshire. Available for weddings, events and parties.",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1200,
-        height: 600,
-        alt: "The Mersey Flows - Britpop 90s Band",
-      }
-    ],
-    creator: "@TheMerseyFlows",
-    site: "@TheMerseyFlows",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/og-image.jpg", alt: "The Mersey Flows – Britpop, Indie & Classic Anthems" }],
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   themeColor: "#000000",
 };
 
@@ -105,116 +86,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Enhanced JSON-LD structured data for a local music group
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MusicGroup",
-    name: "The Mersey Flows",
-    alternateName: ["The Mersey Flows Band", "Mersey Flows Britpop Band"],
-    url: "https://merseyflowsband.com",
-    description: "A Britpop 90s live band from Runcorn, Cheshire. Available for weddings, corporate events, and parties.",
-    genre: ["Britpop", "90s", "Rock", "Pop", "Cover Band"],
-    musicGroupMember: [
-      {
-        "@type": "Person",
-        name: "Band Members",
-        jobTitle: "Musicians"
-      }
-    ],
-    areaServed: [
-      "Runcorn",
-      "Cheshire", 
-      "Merseyside",
-      "Liverpool",
-      "Warrington",
-      "Chester",
-      "Manchester",
-      "North West England",
-      "UK"
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Runcorn",
-      addressRegion: "Cheshire",
-      addressCountry: "GB",
-      postalCode: "WA7"
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+447454713523",
-      contactType: "booking",
-      email: "themerseyflows@gmail.com",
-      availableLanguage: ["English"]
-    },
-    sameAs: [
-      "https://www.facebook.com/TheMerseyFlows/",
-      "https://www.instagram.com/themerseyflowsband/",
-      "https://www.youtube.com/@themerseyflows5485/videos"
-    ],
-    offers: {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Live Britpop Band Performance",
-        description: "2x45 minute sets of Britpop 90s classics with sound and lighting provided",
-        serviceType: "Live Music Entertainment"
-      },
-      availability: "https://schema.org/InStock",
-      priceRange: "££-£££",
-      areaServed: "North West England and UK-wide"
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Event Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Wedding Entertainment",
-            description: "Britpop 90s music for wedding receptions and ceremonies"
-          }
-        },
-        {
-          "@type": "Offer", 
-          itemOffered: {
-            "@type": "Service",
-            name: "Corporate Event Entertainment",
-            description: "Live band for corporate events and company parties"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service", 
-            name: "Private Party Entertainment",
-            description: "Britpop band for private parties and celebrations"
-          }
-        }
-      ]
-    },
-    knowsAbout: [
-      "Britpop Music",
-      "90s Music",
-      "Live Performance",
-      "Oasis",
-      "Blur", 
-      "Pulp",
-      "Ocean Colour Scene",
-      "Paul Weller",
-      "Wedding Entertainment",
-      "Event Music"
-    ]
-  } as const;
   return (
-    <html lang="en" className="dark">
+    <html lang="en-GB" className="dark">
       <body
         className={`${montserrat.variable} ${bebas.variable} antialiased bg-black text-zinc-50`}
       >
         <script
           type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
         {/* Subtle alternative accents: faint grain and soft vignette */}
         <div className="pointer-events-none fixed inset-0 -z-10">
@@ -250,9 +129,12 @@ export default function RootLayout({
           <div className="flex-1">{children}</div>
           <ScrollToTop />
           {/* Footer */}
-          <footer className="border-t border-zinc-200/60 py-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+          <footer className="border-t border-zinc-800 py-6 text-sm text-zinc-400">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-center text-center">
-              <p>© {new Date().getFullYear()} The Mersey Flows</p>
+              <p>
+                © {new Date().getFullYear()} The Mersey Flows · Britpop &amp; 90s live band · Runcorn, Cheshire ·{" "}
+                <a className="underline hover:opacity-80" href="tel:+447454713523">07454 713523</a>
+              </p>
             </div>
           </footer>
         </div>
