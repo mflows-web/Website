@@ -1,102 +1,85 @@
-// Enhanced JSON-LD structured data for better SEO
+// JSON-LD structured data (single source of truth, rendered in the root layout).
+import { videos } from "@/constants/videos";
 
-export const musicGroupStructuredData = {
+export const SITE_URL = "https://merseyflowsband.com";
+
+const sameAs = [
+  "https://www.facebook.com/TheMerseyFlows/",
+  "https://www.instagram.com/themerseyflowsband/",
+  "https://www.youtube.com/@themerseyflows5485",
+];
+
+const areaServed = [
+  "Runcorn",
+  "Widnes",
+  "Warrington",
+  "Liverpool",
+  "Merseyside",
+  "Chester",
+  "Cheshire",
+  "Manchester",
+  "North West England",
+  "United Kingdom",
+].map((name) => ({ "@type": "Place", name }));
+
+export const structuredData = {
   "@context": "https://schema.org",
-  "@type": "MusicGroup",
-  name: "The Mersey Flows",
-  alternateName: ["The Mersey Flows Band", "Mersey Flows Britpop Band"],
-  url: "https://merseyflowsband.com",
-  description: "North-West England's premier Britpop 90s live band for weddings, corporate events and parties",
-  genre: ["Britpop", "90s", "Rock", "Pop", "Cover Band"],
-  musicGroupMember: [
+  "@graph": [
     {
-      "@type": "Person",
-      name: "Band Members",
-      jobTitle: "Musicians"
-    }
-  ],
-  areaServed: [
-    "Runcorn",
-    "Cheshire", 
-    "Merseyside",
-    "Liverpool",
-    "Warrington",
-    "Chester",
-    "Manchester",
-    "North West England",
-    "UK"
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Runcorn",
-    addressRegion: "Cheshire",
-    addressCountry: "GB",
-    postalCode: "WA7"
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+447454713523",
-    contactType: "booking",
-    email: "themerseyflows@gmail.com",
-    availableLanguage: ["English"]
-  },
-  sameAs: [
-    "https://www.facebook.com/TheMerseyFlows/",
-    "https://www.instagram.com/themerseyflowsband/",
-    "https://www.youtube.com/@themerseyflows5485/videos"
-  ],
-  offers: {
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: "Live Britpop Band Performance",
-      description: "2x45 minute sets of Britpop 90s classics with sound and lighting provided",
-      serviceType: "Live Music Entertainment"
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "The Mersey Flows",
+      inLanguage: "en-GB",
+      publisher: { "@id": `${SITE_URL}/#band` },
     },
-    availability: "https://schema.org/InStock",
-    priceRange: "££-£££",
-    areaServed: "North West England and UK-wide"
-  },
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Event Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Wedding Entertainment",
-          description: "Britpop 90s music for wedding receptions and ceremonies"
-        }
+    {
+      "@type": ["MusicGroup", "EntertainmentBusiness"],
+      "@id": `${SITE_URL}/#band`,
+      name: "The Mersey Flows",
+      alternateName: ["The Mersey Flows Band", "Mersey Flows"],
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/og-image.jpg`,
+      image: [`${SITE_URL}/og-image.jpg`, `${SITE_URL}/hero-1920.jpg`],
+      description:
+        "Britpop and 90s live covers band from Runcorn, Cheshire, playing Oasis, Blur, Pulp, Ocean Colour Scene, Paul Weller and more at weddings, parties, corporate events and venues across North-West England.",
+      genre: ["Britpop", "90s", "Indie", "Rock", "Cover band"],
+      telephone: "+447454713523",
+      email: "themerseyflows@gmail.com",
+      priceRange: "££",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Runcorn",
+        addressRegion: "Cheshire",
+        postalCode: "WA7",
+        addressCountry: "GB",
       },
-      {
-        "@type": "Offer", 
-        itemOffered: {
-          "@type": "Service",
-          name: "Corporate Event Entertainment",
-          description: "Live band for corporate events and company parties"
-        }
+      areaServed,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+447454713523",
+        email: "themerseyflows@gmail.com",
+        contactType: "booking",
+        areaServed: "GB",
+        availableLanguage: ["English"],
       },
-      {
+      sameAs,
+      makesOffer: [
+        ["Wedding band", "Live Britpop and 90s anthems for wedding receptions and evening do's."],
+        ["Corporate event band", "Live band for corporate events, awards nights and company parties."],
+        ["Party band", "Britpop band for birthdays, anniversaries and private parties."],
+        ["Pub and venue gigs", "2x45 minute sets of Britpop and 90s classics with sound and lighting provided."],
+      ].map(([name, description]) => ({
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service", 
-          name: "Private Party Entertainment",
-          description: "Britpop band for private parties and celebrations"
-        }
-      }
-    ]
-  },
-  knowsAbout: [
-    "Britpop Music",
-    "90s Music",
-    "Live Performance",
-    "Oasis",
-    "Blur", 
-    "Pulp",
-    "Ocean Colour Scene",
-    "Paul Weller",
-    "Wedding Entertainment",
-    "Event Music"
-  ]
+        itemOffered: { "@type": "Service", name, description, serviceType: "Live music entertainment" },
+      })),
+      subjectOf: videos.map((v) => ({
+        "@type": "VideoObject",
+        name: `The Mersey Flows – ${v.title}`,
+        embedUrl: `https://www.youtube.com/embed/${v.id}`,
+        contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+        thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+      })),
+    },
+  ],
 };

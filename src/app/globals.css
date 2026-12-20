@@ -24,3 +24,7 @@ h1, h2, h3, .heading-font {
   font-family: var(--font-bebas), system-ui, sans-serif;
   letter-spacing: 0.02em;
 }
+
+html {
+  color-scheme: dark;
+}
