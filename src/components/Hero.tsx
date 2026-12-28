@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const actions = [
-  { href: "#setlist", label: "Setlist" },
-  { href: "#videos", label: "Performance videos" },
-  { href: "#contact", label: "Book the band" },
+  { href: "#contact", label: "Check availability" },
+  { href: "#videos", label: "Watch us live" },
+  { href: "/weddings", label: "Weddings" },
 ];
 
 /**
@@ -108,7 +108,7 @@ export default function Hero() {
                   <a
                     key={a.href}
                     href={a.href}
-                    className="inline-flex items-center rounded-md border border-zinc-700 px-4 py-2 text-sm font-medium hover:bg-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                    className={`inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${a.href === "#contact" ? "border-white bg-white text-zinc-950 hover:bg-zinc-200" : "border-zinc-600 hover:bg-white/10"}`}
                   >
                     {a.label}
                   </a>

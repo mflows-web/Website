@@ -16,24 +16,6 @@ export default function ContactSection() {
 
         <div className="space-y-10">
           <section className="space-y-3">
-            <h3 className="text-xl font-medium">Prefer to call or email?</h3>
-            <ul className="space-y-2 text-zinc-300">
-              <li>
-                <span className="font-medium">Email:</span>{" "}
-                <a className="underline hover:opacity-80" href="mailto:themerseyflows@gmail.com">
-                  themerseyflows@gmail.com
-                </a>
-              </li>
-              <li>
-                <span className="font-medium">Phone:</span>{" "}
-                <a className="underline hover:opacity-80" href="tel:+447454713523">
-                  07454 713523
-                </a>
-              </li>
-            </ul>
-          </section>
-
-          <section className="space-y-3">
             <h3 className="text-xl font-medium">Follow The Mersey Flows</h3>
             <ul className="flex flex-wrap gap-4 text-zinc-300 justify-center lg:justify-start">
               <li>

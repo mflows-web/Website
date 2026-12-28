@@ -126,11 +126,7 @@ export default function ContactForm() {
 
       {status === "error" && (
         <p role="alert" className="text-sm text-red-400">
-          Sorry, something went wrong sending your message. Please try again, or email us at{" "}
-          <a className="underline" href="mailto:themerseyflows@gmail.com">
-            themerseyflows@gmail.com
-          </a>
-          .
+          Your enquiry could not be sent. Please try again.
         </p>
       )}
     </form>

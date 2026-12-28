@@ -1,3 +1,4 @@
+import { structuredData } from "@/lib/structured-data";
 import VideoGrid from "@/components/VideoGrid";
 import Hero from "@/components/Hero";
 import ContactSection from "@/components/ContactSection";
@@ -10,10 +11,18 @@ import Setlist from "@/components/Setlist";
 export default function Home() {
   return (
     <main id="main-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <Hero />
-      <Setlist />
-      <SectionDivider />
+      <p className="mx-auto max-w-3xl px-4 pt-12 text-center text-zinc-300">
+        Based in Runcorn and available across Liverpool, Cheshire and the North West.
+        A typical booking includes two 45-minute live sets, with sound and lighting provided.
+      </p>
       <VideoGrid />
+      <SectionDivider />
+      <Setlist />
       <SectionDivider />
       <ContactSection />
     </main>

@@ -44,8 +44,6 @@ export const structuredData = {
       description:
         "Britpop and 90s live covers band from Runcorn, Cheshire, playing Oasis, Blur, Pulp, Ocean Colour Scene, Paul Weller and more at weddings, parties, corporate events and venues across North-West England.",
       genre: ["Britpop", "90s", "Indie", "Rock", "Cover band"],
-      telephone: "+447454713523",
-      email: "themerseyflows@gmail.com",
       priceRange: "££",
       address: {
         "@type": "PostalAddress",
@@ -55,17 +53,9 @@ export const structuredData = {
         addressCountry: "GB",
       },
       areaServed,
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+447454713523",
-        email: "themerseyflows@gmail.com",
-        contactType: "booking",
-        areaServed: "GB",
-        availableLanguage: ["English"],
-      },
       sameAs,
       makesOffer: [
-        ["Wedding band", "Live Britpop and 90s anthems for wedding receptions and evening do's."],
+        ["Wedding band", "Live Britpop and 90s anthems for wedding receptions, with staffed DJ sets between band sets and an acoustic or full-band first dance."],
         ["Corporate event band", "Live band for corporate events, awards nights and company parties."],
         ["Party band", "Britpop band for birthdays, anniversaries and private parties."],
         ["Pub and venue gigs", "2x45 minute sets of Britpop and 90s classics with sound and lighting provided."],

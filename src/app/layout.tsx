@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Montserrat } from "next/font/google";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
-import { SITE_URL, structuredData } from "@/lib/structured-data";
+import { SITE_URL } from "@/lib/structured-data";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -91,10 +91,6 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} ${bebas.variable} antialiased bg-black text-zinc-50`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-        />
         {/* Subtle alternative accents: faint grain and soft vignette */}
         <div className="pointer-events-none fixed inset-0 -z-10">
           {/* Subtle accent light blobs (reintroduced) */}
@@ -132,8 +128,7 @@ export default function RootLayout({
           <footer className="border-t border-zinc-800 py-6 text-sm text-zinc-400">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-center text-center">
               <p>
-                © {new Date().getFullYear()} The Mersey Flows · Britpop &amp; 90s live band · Runcorn, Cheshire ·{" "}
-                <a className="underline hover:opacity-80" href="tel:+447454713523">07454 713523</a>
+                © {new Date().getFullYear()} The Mersey Flows · Britpop &amp; 90s live band
               </p>
             </div>
           </footer>

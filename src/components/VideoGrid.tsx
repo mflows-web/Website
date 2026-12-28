@@ -9,7 +9,7 @@ import { videos, type Video } from "@/constants/videos";
  * YouTube player when the visitor clicks play. Six eager iframes would pull in
  * several megabytes of third-party JavaScript on page load.
  */
-function LiteYouTube({ id, title }: Video) {
+export function LiteYouTube({ id, title }: Video) {
   const [playing, setPlaying] = useState(false);
   const label = `The Mersey Flows – ${title}`;
 
